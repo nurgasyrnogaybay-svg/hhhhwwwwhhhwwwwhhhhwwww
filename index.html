@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body
+    style="
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    "
+  >
+    <button id="btn">click me</button>
+    <img style="width: 200px; height: 200px" id="ima" src="" alt="" />
+    <p id="pi"></p>
+    <p>Generate</p>
+    <script>
+      const url = "https://meme-api.com/gimme/ProgrammerHumor";
+      const ima = document.getElementById("ima");
+      const pi = document.getElementById("pi");
+
+      async function addPhrase() {
+        const response = await fetch(url);
+        const data = await response.json();
+        ima.src = data.url;
+        function splitCamelCase(str) {
+          return str.replace(/([A-Z])/g, " $1").trim();
+        }
+
+        pi.textContent = splitCamelCase(data.title);
+      }
+
+      document.getElementById("btn").addEventListener("click", addPhrase);
+    </script>
+  </body>
+</html>
